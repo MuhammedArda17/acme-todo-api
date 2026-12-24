@@ -36,7 +36,7 @@ function createApp(store) {
       try {
         return send(res, 201, store.add(await readJson(req)));
       } catch {
-        return send(res, 410, { error: 'ongeldige JSON' });
+        return send(res, 400, { error: 'ongeldige JSON' });
       }
     }
     return send(res, 405, { error: 'methode niet toegelaten' });
